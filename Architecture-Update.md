@@ -1,10 +1,8 @@
-# Architecture update
-
-In order to improve readeability and testing quality we have implemented a set of changes in architecture. The use of screen states in the application is deprecated since most of times the loaded state was `ScreenState.Nothing`. The main motivation for using states was navigation and dialog, which until now had to be performed in either the `MainActivity` or any `Fragment`. We have introduced the concept of **Managers** which will perform those actions from any `ViewModel`. In addtion, we have improved the http requests with some utilities methods and classes.
+To improve readability and testing quality, we have implemented a set of changes in architecture. The use of screen states in the application is deprecated most of the time, and the loaded state was `ScreenState.Nothing`. The main motivation for using states was navigation and dialogue, which had to be performed in either the `MainActivity` or any `Fragment`. We have introduced the concept of **Managers**, which will perform those actions from any `ViewModel`. In addition, we have improved the HTTP requests with some utilities methods and classes.
 
 ## Navigation
 
-In order to navigate using the `NavController` we needed to load an special state from the `ViewModel` to its `Fragment` which will perform navigation. In order to test this functionality, we could verify that the state was loaded correctly. We will use the `SearchViewModel` to exemplify this situation, using the method that laods the state to display a recipe detail.
+To navigate using the `NavController`, we needed to load a special state from the `ViewModel` to its `Fragment`, which will perform navigation. To test this functionality, we could verify that the state was loaded correctly. We will use the `SearchViewModel` to exemplify this situation, using the method that loads the state to display a recipe detail.
 
 ```kotlin
 fun onShowRecipeDetail(recipe: Recipe) {
@@ -12,7 +10,7 @@ fun onShowRecipeDetail(recipe: Recipe) {
 }
 ```
 
-We have introduced the `NavManager`, a class that performs navigation between destinations from `ViewModel`. This class has to be injected in the constructor and is a singleton, thus there will only be a single instance.
+We have introduced the `NavManager`, which performs navigation between destinations from `ViewModel`. This class has to be injected in the constructor and is a singleton; thus, there will only be a single instance.
 
 ```kotlin
 class SearchViewModel @Inject constructor(
@@ -26,16 +24,16 @@ class SearchViewModel @Inject constructor(
 
 ### Methods to navigate
 
-The `NavManager` class contains thwo methods to navigate within the application.
+The `NavManager` class contains two methods to navigate within the application.
 
 ```kotlin
 abstract fun navigate(@IdRes navHostFragment: Int, action: NavDirections)
 abstract fun navigateUp(@IdRes navHostFragment: Int)
 ```
 
-On the one hand, the `navigate()` method performs a navigation within the specified `NavHostFragment`. On the other hand, the `navigateUp()` perform a navigation up in the nav graph.
+On the one hand, the `navigate()` method performs navigation within the specified `NavHostFragment`. On the other hand, the `navigateUp()` perform navigation up in the nav graph.
 
-In order to use these methods in the projects, we have developed a set of extension functions to `NavManager`.
+We have developed a set of extension functions to `NavManager` to use these methods in the projects.
 
 ```kotlin
 fun NavManager.navigate(action: NavDirections)
@@ -44,11 +42,11 @@ fun NavManager.navigateMainFragment(action: NavDirections)
 fun NavManager.navigateUpMainFragment()
 ```
 
-The first two methods will navigate using the application nav graph, wheres the others will use the nav graph from `MainFragment`.
+The first two methods will navigate using the application nav graph, whereas the others will use the nav graph from `MainFragment`.
 
 ### NavDirections
 
-In order to `NavManager` we need to obtain the destination to which we are navigating. Each `ViewModel` that needs to navigate between fragments should implement a navigation class, composed by an interface and its implementation that will be stores within the navigation package of each feature. There will be a method for every navigation of the fragment associated with the `ViewModel`, which will return an instance of `NavDirections`. This class has to be injected in the constructor as well and its provides has to be specified in `NavigationProviders`.
+To use `NavManager`, we need to obtain the destination to which we are navigating. Each `ViewModel` that needs to navigate between fragments should implement a navigation class composed of an interface and its implementation that will be stored within the navigation package of each feature. There will be a method for every navigation of the fragment associated with the `ViewModel`, which will return an instance of `NavDirections`. This class has to be injected into the constructor, and its provider must be specified in `NavigationProviders`.
 
 ```kotlin
 interface SearchNavigation {
@@ -86,7 +84,7 @@ class SearchViewModel @Inject constructor(
 
 ### Performing navigation
 
-Finally we might perform navigation to `RecipeDetailFragment` from `SearchViewModel` by using `NavManager` and `SearchNavigation`.
+Finally, we might perform navigation to `RecipeDetailFragment` from `SearchViewModel` using `NavManager` and `SearchNavigation`.
 
 ```kotlin
 fun onShowRecipeDetail(recipe: Recipe) {
@@ -97,7 +95,7 @@ fun onShowRecipeDetail(recipe: Recipe) {
 
 ### Testing navigation
 
-In order to test the navigation we need to create a mock for `NavManager`, the navigation class and `NavDirections`.
+To test the navigation, we need to create a mock for `NavManager`, navigation, and `NavDirections`.
 
 ```kotlin
 @MockK
@@ -122,7 +120,7 @@ fun setUp() {
 }
 ```
 
-After declaring the mocks we might write a test about navigation.
+After declaring the mocks, we might write a test about navigation.
 
 ```kotlin
 @Test
@@ -139,7 +137,7 @@ fun `when loading recipe then we navigate to RecipeDetail`() {
 
 ## Dialogs
 
-In order to display a dialog we needed to load an state with the information to the fragment, which will use some extensions methods to show the dialog. In this update, we have introduced the `DialogManager`, which has to be injected in the `ViewModel` constructor.
+To display dialogue, we needed to load a state with the information to the fragment, which will use some extensions methods to show the dialogue. In this update, we have introduced the `DialogManager`, which has to be injected in the `ViewModel` constructor.
 
 ```kotlin
 class SearchViewModel @Inject constructor(
@@ -153,7 +151,7 @@ class SearchViewModel @Inject constructor(
 
 ### Dialog data classes
 
-To display information within the dialogs, we have defined two classes which accept the same parameters but with different types. On the one hand, `IntDialog` accepts string resource ids as its parameters. On the other hand, `LambdaDialog` uses lambdas with the context as its parameter to determine the content to be displayed.
+We have defined two classes that accept the same parameters but with different types to display information within the dialogues. On the one hand, `IntDialog` accepts string resource ids as its parameters. On the other hand, `LambdaDialog` uses lambdas with the context as its parameter to determine the content to be displayed.
 
 ```kotlin
 data class IntDialog(
@@ -185,7 +183,7 @@ data class LambdaDialog(
 
 ### Methods
 
-The `DialogManager` class contains some methods to display a dialog. In addition, there are some methods to display a toast.
+The `DialogManager` class contains some methods to display a dialogue. In addition, there are some methods to display a toast.
 
 ```kotlin
 abstract fun showDialog(data: IntDialog)
@@ -199,7 +197,7 @@ abstract fun toast(duration: Int, msg: (Context) -> String)
 
 ### Testing
 
-In order to test the `DialogManager` we need to use the same approach as we have done with `NavManager`.
+To test the `DialogManager,` we need to use the same approach as we have done with `NavManager`.
 
 ```kotlin
 @MockK
@@ -217,7 +215,7 @@ fun setUp() {
 
 ## Executing use cases
 
-In order to execute a use case from the `ViewModel` we had defined the `executeUseCase()` method, which accepts the use case, the `UseCaseResultHandler` to treat the result, a boolean to indicate wheteher the use case shows the laoding dialog or not, and a lambda to prepare the input. In `SearchViewModel` we could get recipes using the `onSearchRecipes()`
+To execute a use case from the `ViewModel`, we had defined the `executeUseCase()` method, which accepts the use case, the `UseCaseResultHandler` to treat the result, a boolean to indicate whether the use case shows the loading dialogue or not, and a lambda to prepare the input. In `SearchViewModel` we could get recipes using the `onSearchRecipes()`
 
 ```kotlin
 val recipeList = MutableLiveData<List<Recipe>>(mutableListOf())
@@ -241,7 +239,7 @@ fun onSearchRecipes() {
 }
 ```
 
-Since we have deprecated the use of states, we need to introduce a new method that executes use case using a different approach.
+Since we have deprecated states' use, we need to introduce a new method that executes use cases using a different approach.
 
 ```kotlin
 protected suspend fun <I : UseCase.UseCaseRequest, O : UseCase.UseCaseResponse> executeUseCase(
@@ -260,14 +258,14 @@ This method accepts the following parameters:
 - `isDefaultErrorBehaviour`: enables the `CommonExceptions` default dialogs
 - `onPrepareInput`: lambda that generates the input of the use case
 
-The value returned is the `UseCaseResult` instance, which contains two methods to deal with result.
+The value returned is the `UseCaseResult` instance, which contains two methods to deal with the result.
 
 ```kotlin
 fun onSuccess(onResult: (O) -> Unit): UseCaseResult<O>
 fun onError(onException: (Exception) -> Unit): UseCaseResult<O> 
 ```
 
-Using this new function we could execute the `SearchRecipes` use case from `SearchViewModel` in a different way.
+Using this new function, we could execute the `SearchRecipes` use case from `SearchViewModel` differently.
 
 ```kotlin
 fun onSearchRecipes() {
@@ -288,7 +286,7 @@ fun onSearchRecipes() {
 
 ### Launch method
 
-To improve readeability within the `ViewModel` we have introduced the `launch()` method, which will execute a coroutine within a `ViewModel`.
+To improve readability within the `ViewModel`, we have introduced the `launch()` method, which will execute a coroutine within a `ViewModel`.
 
 ```kotlin
 fun onSearchRecipes() = launch {
@@ -307,7 +305,7 @@ fun onSearchRecipes() = launch {
 
 ### Testing
 
-To test the use case, we might use the `displayCommonError` property from `BaseViewModel`, which is used to load the default `CommonExceptions` dialogs.
+To test the use case, we might use the `displayCommonError` property from `BaseViewModel`, which loads the default `CommonExceptions` dialogues.
 
 ```kotlin
 @Test
@@ -346,7 +344,7 @@ fun `when the recipes are found in the remote database then they are stored in t
 
 ## Http requests
 
-In addition to deprecating states, we have introduced a new way to perform http connections. The `HttpResponse` class is used to handle the results of the connections. It contains as properties the values returned from *Fuel* library and two methods.
+In addition to deprecating states, we have introduced a new way to perform HTTP connections. The `HttpResponse` class is used to handle the results of the connections. It contains as properties the values returned from *Fuel* library and two methods.
 
 ```kotlin
 fun logConnectionResults(): HttpResponse
@@ -357,9 +355,9 @@ fun onStatusCode(
 )
 ```
 
-On the one hand, `logConnectionResults()` method logs the connection results and returns the same instance. On the other hand, `onStatusCode` performs an acction depending on the received status code. There are two booleans to control whether it should use the default behaviour for the cases when there is no internet and when there is a server error, which is throwing an exception. In order to access the different status code, we should use the `HttpUrlConnection` class, which contains some constants for each possible code.
+On the one hand, `logConnectionResults()` method logs the connection results and returns the same instance. On the other hand, `onStatusCode` performs an action depending on the received status code. There are two booleans to control whether it should use the default behaviour for the cases when there is no internet and a server error, which is throwing an exception. To access the different status codes, we should use the `HttpUrlConnection` class, containing some constants for each possible code.
 
-To execute an http request, we have to use the new `String` extended methods, which are similar to the ones used by *Fuel* library.
+To execute an HTTP request, we have to use the new `String` extended methods, similar to the ones used by *Fuel* library.
 
 ```kotlin
 suspend fun String.getRequest(parameters: Parameters? = null): HttpResponse
