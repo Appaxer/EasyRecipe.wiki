@@ -342,6 +342,10 @@ fun `when the recipes are found in the remote database then they are stored in t
 }
 ```
 
+## Other events
+
+When we have a situation in which we use a state neither navigate nor show a dialogue, we should use a LiveData from `ViewModel` and observe its changes from `Fragment`.
+
 ## Http requests
 
 In addition to deprecating states, we have introduced a new way to perform HTTP connections. The `HttpResponse` class is used to handle the results of the connections. It contains as properties the values returned from *Fuel* library and two methods.
