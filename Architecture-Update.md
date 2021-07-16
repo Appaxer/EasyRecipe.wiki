@@ -1,3 +1,5 @@
+**Update: 16/07/2021**
+
 To improve readability and testing quality, we have implemented a set of changes in architecture. The use of screen states in the application is deprecated most of the time, and the loaded state was `ScreenState.Nothing`. The main motivation for using states was navigation and dialogue, which had to be performed in either the `MainActivity` or any `Fragment`. We have introduced the concept of **Managers**, which will perform those actions from any `ViewModel`. In addition, we have improved the HTTP requests with some utilities methods and classes.
 
 ## Navigation
