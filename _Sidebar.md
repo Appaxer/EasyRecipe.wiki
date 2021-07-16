@@ -6,3 +6,6 @@
 5. [Data model](Data-model)
 6. [Navigation](Navigation)
 7. [Testing](Testing)
+
+**Updates**
+1. [Architecture update](Architecture-Update)
