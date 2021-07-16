@@ -135,9 +135,9 @@ fun `when loading recipe then we navigate to RecipeDetail`() {
 }
 ```
 
-## Dialogs
+## Dialogues
 
-To display dialogue, we needed to load a state with the information to the fragment, which will use some extensions methods to show the dialogue. In this update, we have introduced the `DialogManager`, which has to be injected in the `ViewModel` constructor.
+To display dialogues, we needed to load a state with the information to the fragment, which will use some extensions methods to show the dialogue. In this update, we have introduced the `DialogManager`, which has to be injected in the `ViewModel` constructor.
 
 ```kotlin
 class SearchViewModel @Inject constructor(
