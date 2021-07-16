@@ -176,7 +176,7 @@ class ExampleFragment() : BaseFragment() {}
 ```
 
 ### Implementing properties
-Next, we have to implement the `ViewModel and `screenStateHandler` properties. On the one hand, to create the `ViewModel,` we need to initialise it lazily by delegating it to the `ViewModel()` method. **You have to specify the view model class either when declaring the variable or when calling the `viewModels()` method. We strongly recommend using the first option since it makes the reading easier.**
+Next, we have to implement the `ViewModel` and `screenStateHandler` properties. On the one hand, to create the `ViewModel`, we need to initialise it lazily by delegating it to the `ViewModel()` method. **You have to specify the view model class either when declaring the variable or when calling the `viewModels()` method. We strongly recommend using the first option since it makes the reading easier.**
 ```kotlin
 override val viewModel: MainViewModel by viewModels()
 ```
