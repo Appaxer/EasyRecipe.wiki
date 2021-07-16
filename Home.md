@@ -8,3 +8,6 @@ In this wiki you will find information about the architecture and what guideline
 5. [Data model](Data-model)
 6. [Navigation](Navigation)
 7. [Testing](Testing)
+
+**Updates**
+1. [Architecture update](Architecture-Update)
